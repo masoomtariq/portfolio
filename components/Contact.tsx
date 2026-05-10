@@ -9,11 +9,35 @@ export function Contact() {
     email: '',
     message: '',
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Message sent! (This is a demo)');
-    setFormData({ name: '', email: '', message: '' });
+    setIsSubmitting(true);
+    setSubmitStatus('idle');
+
+    try {
+      const response = await fetch('https://formspree.io/f/xlgwrnzr', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setSubmitStatus('success');
+      setFormData({ name: '', email: '', message: '' });
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -81,11 +105,18 @@ export function Contact() {
 
           <button
             type="submit"
+            disabled={isSubmitting}
             className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-orange-600 hover:from-blue-500 hover:to-orange-500 text-white rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2"
           >
             <Send size={20} />
-            Send Message
+            {isSubmitting ? 'Sending...' : 'Send Message'}
           </button>
+
+          {submitStatus === 'success' ? (
+            <p className="text-sm text-emerald-400 text-center">Message sent successfully.</p>
+          ) : submitStatus === 'error' ? (
+            <p className="text-sm text-red-400 text-center">Something went wrong. Please try again.</p>
+          ) : null}
         </form>
       </div>
     </section>

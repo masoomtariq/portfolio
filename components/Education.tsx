@@ -37,11 +37,19 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
               {education.institution === 'Virtual University of Pakistan' ? (
                 <Image
-                  src="/Vu_Logo.png"
+                  src="/vu.png"
                   alt="Virtual University of Pakistan"
                   width={48}
                   height={48}
-                  className="h-full w-full rounded-full object-cover"
+                  className="h-full w-full rounded-full object-contain p-0.5"
+                />
+              ) : education.institution === 'Government Graduate College Samanabad Faisalabad' ? (
+                <Image
+                  src="/College.jfif"
+                  alt="Government Graduate College Samanabad Faisalabad"
+                  width={48}
+                  height={48}
+                  className="h-full w-full rounded-full object-contain p-1"
                 />
               ) : (
                 <GraduationCap className="text-white" size={24} />
