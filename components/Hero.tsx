@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import { Github, Linkedin, Mail, MapPin, GraduationCap, Briefcase, Award } from 'lucide-react';
 import { TypingAnimation } from './ui/typing-animation';
 
@@ -9,10 +10,6 @@ export function Hero() {
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-  };
-
-  const downloadResume = () => {
-    alert('Resume download functionality');
   };
 
   return (
@@ -60,9 +57,14 @@ export function Hero() {
 
           <div className="relative">
             <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black">
-              <div className="w-full h-full bg-gradient-to-br from-blue-500/20 to-orange-500/20 flex items-center justify-center">
-                <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-orange-500"></div>
-              </div>
+              <Image
+                src="/Profile%20image.png"
+                alt="M. Masoom Tariq"
+                width={256}
+                height={256}
+                className="w-full h-full object-cover"
+                priority
+              />
             </div>
           </div>
 
@@ -99,12 +101,14 @@ export function Hero() {
             >
               Contact
             </button>
-            <button
-              onClick={downloadResume}
+            <a
+              href="/M_Masoom_Tariq_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white rounded-lg transition-all duration-300 transform hover:scale-105"
             >
               View Resume
-            </button>
+            </a>
           </div>
 
           <div className="flex gap-6">

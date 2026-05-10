@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Award, ExternalLink } from 'lucide-react';
 
 interface Certification {
@@ -7,35 +8,39 @@ interface Certification {
   description: string;
   credentialId: string;
   verifyUrl: string;
+  imageSrc: string;
 }
 
 const certifications: Certification[] = [
   {
-    title: 'Microsoft Certified: Azure AI Engineer Associate',
-    issuer: 'Microsoft',
-    date: 'March 2024',
+    title: 'Python for Data Science, AI & Development',
+    issuer: 'Coursera',
+    date: 'Online Certification',
     description:
-      'Demonstrated expertise in designing and implementing AI solutions using Microsoft Azure AI services, including Azure OpenAI, Cognitive Services, and Machine Learning.',
-    credentialId: 'MC-AI-2024-001',
-    verifyUrl: 'https://learn.microsoft.com/certifications',
+      'Completed foundational understanding to proficiency in Python libraries such as pandas and numpy, as well as Python development coursework covering data structures, web scraping, and database management.',
+    credentialId: 'COURSERA-PDSAID',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/K53DH18T40JM',
+    imageSrc: '/py4ds.jpeg',
   },
   {
     title: 'IBM AI Engineering Professional Certificate',
-    issuer: 'IBM',
-    date: 'January 2024',
+    issuer: 'Coursera',
+    date: 'Online Professional Certificate',
     description:
-      'Completed comprehensive training in machine learning, deep learning, and AI application development using TensorFlow, Keras, and PyTorch.',
-    credentialId: 'IBM-AIE-2024-002',
-    verifyUrl: 'https://www.coursera.org/verify',
+      'Learned the fundamentals of AI, machine learning, and generative AI with practical experience in building generative AI applications and AI agents using RAG workflows.',
+    credentialId: 'COURSERA-IBM-AI-ENG',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/professional-cert/SENFDD9C1PZU',
+    imageSrc: '/AI_Eng.jpeg',
   },
   {
-    title: 'AWS Certified Solutions Architect',
-    issuer: 'Amazon Web Services',
-    date: 'November 2023',
+    title: 'DevOps and Software Engineering Workflows',
+    issuer: 'Coursera',
+    date: 'Online Certification',
     description:
-      'Validated ability to design distributed systems on AWS, including scalable, cost-effective, and fault-tolerant architectures.',
-    credentialId: 'AWS-SA-2023-003',
-    verifyUrl: 'https://aws.amazon.com/verification',
+      'Covered modern development tools, process best practices, and technologies. Includes DevOps methodologies such as agile development, behavior and test-driven development, and CI/CD workflows.',
+    credentialId: 'COURSERA-DEVOPS-SE',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/specialization/GTPCU96ZS6BF',
+    imageSrc: '/IBM_devops_Soft.jpeg',
   },
 ];
 
@@ -47,8 +52,14 @@ function CertificationCard({ certification, reverse }: { certification: Certific
       } gap-8 items-center mb-20`}
     >
       <div className="flex-1">
-        <div className="w-full h-64 rounded-xl bg-gradient-to-br from-blue-500/20 to-orange-500/20 border border-white/10 flex items-center justify-center">
-          <Award className="text-blue-500" size={80} />
+        <div className="relative w-full h-64 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+          <Image
+            src={certification.imageSrc}
+            alt={certification.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+          />
         </div>
       </div>
 

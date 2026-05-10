@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Github, ExternalLink } from 'lucide-react';
 
 interface Project {
@@ -6,32 +7,35 @@ interface Project {
   technologies: string[];
   githubUrl: string;
   liveUrl: string;
+  imageSrc?: string;
 }
 
 const projects: Project[] = [
   {
-    title: 'AI-Powered RAG System',
+    title: 'Interactive Book with Integrated RAG Chatbot',
     description:
-      'Built a comprehensive Retrieval-Augmented Generation system using LangChain and vector databases. Implements advanced chunking strategies and semantic search for accurate context retrieval.',
-    technologies: ['Python', 'LangChain', 'PostgreSQL', 'FastAPI'],
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://example.com',
+      'Developed an interactive textbook platform for robotics using Docusaurus and FastAPI. Integrated a RAG-based AI chatbot using Google Gemini and Qdrant to provide real-time, context-aware learning assistance and semantic search. Built a seamless React interface for conversational tutoring and automated content explanations.',
+    technologies: ['FastAPI', 'Docusaurus', 'Google Gemini', 'Qdrant', 'React'],
+    githubUrl: 'https://github.com/masoomtariq/Hakathon_project',
+    liveUrl: 'https://robotics-liart.vercel.app/',
+    imageSrc: '/robo_book.png',
   },
   {
-    title: 'Multi-Agent AI Platform',
+    title: 'Document Q/A - AI-Powered Document Assistant',
     description:
-      'Developed an agentic AI platform using LangGraph for orchestrating multiple AI agents. Features include task decomposition, inter-agent communication, and state management.',
-    technologies: ['Python', 'LangGraph', 'Redis', 'Docker'],
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://example.com',
+      'Developed a RAG-based application for interactive querying of PDFs and text files using LangChain and Google Generative AI embeddings. Built a multi-agent workflow with LangGraph to intelligently route queries based on context relevance and document summaries. Integrated MultiQueryRetriever and hybrid model execution (Gemini and LLaMA) to deliver high-accuracy, context-aware responses while tracking performance via LangSmith.',
+    technologies: ['Streamlit', 'LangChain', 'LangGraph', 'Google Gemini', 'Groq LLaMA', 'LangSmith'],
+    githubUrl: 'https://github.com/masoomtariq/Document_Q-A',
+    liveUrl: 'https://mock.com',
   },
   {
-    title: 'Backend API Gateway',
+    title: 'Urdu Voice Chatbot',
     description:
-      'Designed and implemented a scalable API gateway handling 10k+ requests per second. Features rate limiting, authentication, and real-time monitoring.',
-    technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'AWS'],
-    githubUrl: 'https://github.com',
-    liveUrl: 'https://example.com',
+      'Built a bilingual voice chatbot application enabling Urdu users to interact via voice input and audio responses. Integrated Google Gemini for context-aware responses, real-time speech recognition for Urdu language input, and GTTS for natural voice synthesis. Implemented conversation history tracking with comprehensive error handling for enhanced user experience.',
+    technologies: ['Streamlit', 'Google Generative AI', 'Speech Recognition', 'GTTS'],
+    githubUrl: 'https://github.com/masoomtariq/Urdu_Bot',
+    liveUrl: 'https://urdu-bot.streamlit.app/',
+    imageSrc: '/urdu_bot.png',
   },
 ];
 
@@ -43,8 +47,20 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
       } gap-8 items-center mb-20`}
     >
       <div className="flex-1">
-        <div className="w-full h-64 rounded-xl bg-gradient-to-br from-blue-500/20 to-orange-500/20 border border-white/10 flex items-center justify-center">
-          <div className="w-32 h-32 rounded-lg bg-gradient-to-br from-blue-500 to-orange-500"></div>
+        <div className="relative w-full h-64 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+          {project.imageSrc ? (
+            <Image
+              src={project.imageSrc}
+              alt={project.title}
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="w-32 h-32 rounded-lg bg-gradient-to-br from-blue-500 to-orange-500"></div>
+            </div>
+          )}
         </div>
       </div>
 

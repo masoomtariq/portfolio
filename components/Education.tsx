@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { GraduationCap } from 'lucide-react';
 
 interface EducationItem {
@@ -10,28 +11,20 @@ interface EducationItem {
 
 const educations: EducationItem[] = [
   {
-    institution: 'University of Engineering & Technology',
-    degree: 'Bachelor of Science',
+    institution: 'Virtual University of Pakistan',
+    degree: 'Bachelor of Science (BS)',
     field: 'Computer Science',
-    period: '2019 - 2023',
+    period: 'Apr 2025 - Apr 2029',
     description:
-      'Focused on software engineering, algorithms, and artificial intelligence. Graduated with honors and completed thesis on machine learning applications.',
+      'Current undergraduate program in Computer Science with focus on computer science and computational thinking. Resume snapshot indicates CGPA: 3.75.',
   },
   {
-    institution: 'Government College University',
-    degree: 'Intermediate',
-    field: 'Pre-Engineering',
-    period: '2017 - 2019',
+    institution: 'Government Graduate College Samanabad Faisalabad',
+    degree: 'ICS',
+    field: 'Physics',
+    period: 'Sep 2021 - Sep 2023',
     description:
-      'Studied mathematics, physics, and chemistry. Developed strong analytical and problem-solving skills that form the foundation of engineering.',
-  },
-  {
-    institution: 'Allied School',
-    degree: 'Matriculation',
-    field: 'Science',
-    period: '2015 - 2017',
-    description:
-      'Completed secondary education with focus on science subjects. Achieved distinction in mathematics and computer science.',
+      'Completed intermediate studies with a strong foundation in physics and analytical reasoning.',
   },
 ];
 
@@ -42,7 +35,17 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
         <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300">
           <div className={`flex ${reverse ? 'flex-row' : 'flex-row-reverse'} items-start gap-4 mb-4`}>
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
-              <GraduationCap className="text-white" size={24} />
+              {education.institution === 'Virtual University of Pakistan' ? (
+                <Image
+                  src="/Vu_Logo.png"
+                  alt="Virtual University of Pakistan"
+                  width={48}
+                  height={48}
+                  className="h-full w-full rounded-full object-cover"
+                />
+              ) : (
+                <GraduationCap className="text-white" size={24} />
+              )}
             </div>
             <div className={reverse ? 'text-left' : 'text-right'}>
               <h3 className="text-xl font-bold text-white mb-1">{education.institution}</h3>
