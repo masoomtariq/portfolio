@@ -76,15 +76,15 @@ export function About() {
             </p>
 
             <div className="grid grid-cols-3 gap-8">
-              <div className="group">
+              <div className="group relative transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
                 <Counter end={10} label="Projects Completed" suffix="+" />
                 <div className="absolute left-0 right-0 -bottom-3 h-4 bg-black/20 blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
               </div>
-              <div className="group">
+              <div className="group relative transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
                 <Counter end={95} label="Client Accuracy" suffix="%" />
                 <div className="absolute left-0 right-0 -bottom-3 h-4 bg-black/20 blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
               </div>
-              <div className="group">
+              <div className="group relative transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
                 <Counter end={1} label="Years of Experience" suffix="+" />
                 <div className="absolute left-0 right-0 -bottom-3 h-4 bg-black/20 blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
               </div>
@@ -99,7 +99,7 @@ export function About() {
             viewport={{ once: true, amount: 0.2 }}
           >
             <motion.div
-              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]"
+              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]"
               variants={itemVariants}
             >
               <div className="flex items-start gap-4">
@@ -114,7 +114,7 @@ export function About() {
             </motion.div>
 
             <motion.div
-              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)]"
+              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)]"
               variants={itemVariants}
             >
               <div className="flex items-start gap-4">
@@ -129,7 +129,7 @@ export function About() {
             </motion.div>
 
             <motion.div
-              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]"
+              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]"
               variants={itemVariants}
             >
               <div className="flex items-start gap-4">

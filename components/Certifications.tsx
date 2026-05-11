@@ -62,7 +62,7 @@ function CertificationCard({ certification, reverse }: { certification: Certific
         viewport={{ once: true, amount: 0.2 }}
         variants={reverse ? slideInFromRight : slideInFromLeft}
       >
-        <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+        <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
           <Image
             src={certification.imageSrc}
             alt={certification.title}
@@ -105,7 +105,7 @@ function CertificationCard({ certification, reverse }: { certification: Certific
             href={certification.verifyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white rounded-lg transition-all duration-300 transition-shadow hover:shadow-[0_12px_40px_rgba(59,130,246,0.16)] inline-flex items-center gap-2"
+            className="px-6 py-2 bg-gradient-to-r from-amber-600 to-rose-500 hover:from-amber-500 hover:to-rose-400 text-white rounded-lg transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
           >
             <ExternalLink size={18} />
             Verify

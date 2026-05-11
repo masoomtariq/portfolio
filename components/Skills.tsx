@@ -93,7 +93,7 @@ function SkillCard({ skill }: { skill: Skill }) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className={`group relative bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 transition-shadow cursor-pointer ${
+        className={`group relative bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] cursor-pointer ${
           isHovered ? `${skill.borderColor} border-2 shadow-[0_20px_50px_rgba(59,130,246,0.06)]` : 'border-white/10'
         } overflow-hidden`}
       >

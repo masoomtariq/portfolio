@@ -55,7 +55,7 @@ function ExperienceCard({ experience, reverse }: { experience: ExperienceItem; r
         viewport={{ once: true, amount: 0.2 }}
         variants={reverse ? slideInFromRight : slideInFromLeft}
       >
-        <div className={`bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
+        <div className={`bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)] text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
           <h3 className="text-2xl font-bold text-white mb-2">{experience.position}</h3>
           <h4 className="text-lg text-blue-500 mb-2">{experience.company}</h4>
           <p className="text-sm text-gray-400 mb-3">{experience.period}</p>

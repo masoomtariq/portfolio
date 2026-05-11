@@ -75,7 +75,7 @@ export function Hero() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
           >
-            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black transition-shadow duration-300 group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
+            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
               <Image
                 src="/Profile%20image.png"
                 alt="M. Masoom Tariq"
