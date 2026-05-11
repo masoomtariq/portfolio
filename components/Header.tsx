@@ -20,26 +20,26 @@ export function Header() {
           </div>
 
           <nav className="hidden md:flex items-center gap-8">
-            <button onClick={() => scrollToSection('about')} className="text-gray-300 hover:text-white transition-colors">
-              About
+            <button onClick={() => scrollToSection('about')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">About</span>
             </button>
-            <button onClick={() => scrollToSection('skills')} className="text-gray-300 hover:text-white transition-colors">
-              Skills
+            <button onClick={() => scrollToSection('skills')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">Skills</span>
             </button>
-            <button onClick={() => scrollToSection('projects')} className="text-gray-300 hover:text-white transition-colors">
-              Projects
+            <button onClick={() => scrollToSection('projects')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">Projects</span>
             </button>
-            <button onClick={() => scrollToSection('experience')} className="text-gray-300 hover:text-white transition-colors">
-              Experience
+            <button onClick={() => scrollToSection('experience')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">Experience</span>
             </button>
-            <button onClick={() => scrollToSection('education')} className="text-gray-300 hover:text-white transition-colors">
-              Education
+            <button onClick={() => scrollToSection('education')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">Education</span>
             </button>
-            <button onClick={() => scrollToSection('certifications')} className="text-gray-300 hover:text-white transition-colors">
-              Certifications
+            <button onClick={() => scrollToSection('certifications')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">Certifications</span>
             </button>
-            <button onClick={() => scrollToSection('contact')} className="text-gray-300 hover:text-white transition-colors">
-              Contact
+            <button onClick={() => scrollToSection('contact')} className="text-gray-300 hover:text-white transition-colors group">
+              <span className="pb-1 border-b-2 border-transparent group-hover:border-white transition-all">Contact</span>
             </button>
           </nav>
 

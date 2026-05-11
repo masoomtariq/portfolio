@@ -56,7 +56,7 @@ export function Hero() {
           </div>
 
           <div className="relative">
-            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black">
+            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black transition-shadow duration-300 hover:shadow-[0_25px_80px_rgba(59,130,246,0.16)]">
               <Image
                 src="/Profile%20image.png"
                 alt="M. Masoom Tariq"

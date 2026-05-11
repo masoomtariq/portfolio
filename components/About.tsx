@@ -76,7 +76,7 @@ export function About() {
           </div>
 
           <div className="space-y-4">
-            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300">
+            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
                   <Code className="text-blue-500" size={24} />
@@ -88,7 +88,7 @@ export function About() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300">
+            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)]">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
                   <Brain className="text-orange-500" size={24} />
@@ -100,7 +100,7 @@ export function About() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300">
+            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
                   <Layers className="text-blue-500" size={24} />

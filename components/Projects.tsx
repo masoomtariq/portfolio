@@ -84,7 +84,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white rounded-lg transition-all duration-300 flex items-center gap-2"
+            className="px-6 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white rounded-lg transition-all duration-300 transition-shadow hover:shadow-[0_12px_40px_rgba(59,130,246,0.18)] flex items-center gap-2"
           >
             <Github size={18} />
             View Github
@@ -93,7 +93,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white rounded-lg transition-all duration-300 flex items-center gap-2"
+            className="px-6 py-2 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white rounded-lg transition-all duration-300 transition-shadow hover:shadow-[0_12px_40px_rgba(251,146,60,0.18)] flex items-center gap-2"
           >
             <ExternalLink size={18} />
             View Project
