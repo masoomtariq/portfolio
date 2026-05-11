@@ -1,6 +1,7 @@
 "use client";
 
 import Image from 'next/image';
+import { motion } from 'motion/react';
 import { Github, Linkedin, Mail, MapPin, GraduationCap, Briefcase, Award } from 'lucide-react';
 import { TypingAnimation } from './ui/typing-animation';
 
@@ -15,7 +16,13 @@ export function Hero() {
   return (
     <section className="min-h-screen pt-32 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: -40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
+        >
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold min-h-[180px]">
             <TypingAnimation
               words={"Hey, it's M. Masoom Tariq\nAI Engineer"}
@@ -28,10 +35,16 @@ export function Hero() {
               loop={true}
             />
           </h1>
-        </div>
+        </motion.div>
 
         <div className="flex flex-col md:flex-row items-center gap-12 mb-12">
-          <div className="flex-1 space-y-4 text-left">
+          <motion.div
+            className="flex-1 space-y-4 text-left"
+            initial={{ opacity: 0, y: -35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, ease: 'easeOut', delay: 0.05 }}
+          >
             <div className="flex items-start gap-3">
               <MapPin className="text-blue-500 mt-1 flex-shrink-0" size={20} />
               <div>
@@ -53,10 +66,16 @@ export function Hero() {
                 <p className="text-white">Bachelor in Computer Science</p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="relative">
-            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black transition-shadow duration-300 hover:shadow-[0_25px_80px_rgba(59,130,246,0.16)]">
+          <motion.div
+            className="relative group"
+            initial={{ opacity: 0, y: -45 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
+          >
+            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black transition-shadow duration-300 group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
               <Image
                 src="/Profile%20image.png"
                 alt="M. Masoom Tariq"
@@ -65,10 +84,18 @@ export function Hero() {
                 className="w-full h-full object-cover"
                 priority
               />
+              <div className="absolute inset-x-0 -bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute left-2 right-2 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex-1 space-y-4 text-left">
+          <motion.div
+            className="flex-1 space-y-4 text-left"
+            initial={{ opacity: 0, y: -35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.7, ease: 'easeOut', delay: 0.15 }}
+          >
             <div className="flex items-start gap-3">
               <Briefcase className="text-blue-500 mt-1 flex-shrink-0" size={20} />
               <div>
@@ -90,10 +117,16 @@ export function Hero() {
                 <p className="text-white">Microsoft & IBM Certified AI Engineer</p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mt-16">
+        <motion.div
+          className="flex flex-col md:flex-row justify-between items-center gap-8 mt-16"
+          initial={{ opacity: 0, y: -30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.75, ease: 'easeOut', delay: 0.2 }}
+        >
           <div className="flex gap-4">
             <button
               onClick={scrollToContact}
@@ -135,7 +168,7 @@ export function Hero() {
               <Mail className="text-orange-500" size={20} />
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

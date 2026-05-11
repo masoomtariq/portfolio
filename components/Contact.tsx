@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Send } from 'lucide-react';
+import { Loader2, Send } from 'lucide-react';
 import { containerVariants, itemVariants } from '@/lib/animations';
 
 export function Contact() {
@@ -118,7 +118,7 @@ export function Contact() {
             disabled={isSubmitting}
             className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-orange-600 hover:from-blue-500 hover:to-orange-500 text-white rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2"
           >
-            <Send size={20} />
+            {isSubmitting ? <Loader2 size={20} className="animate-spin" aria-hidden="true" /> : <Send size={20} />}
             {isSubmitting ? 'Sending...' : 'Send Message'}
           </motion.button>
 

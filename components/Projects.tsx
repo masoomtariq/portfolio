@@ -31,6 +31,7 @@ const projects: Project[] = [
     technologies: ['Streamlit', 'LangChain', 'LangGraph', 'Google Gemini', 'Groq LLaMA', 'LangSmith'],
     githubUrl: 'https://github.com/masoomtariq/Document_Q-A',
     liveUrl: 'https://mock.com',
+    imageSrc: '/doc_qa.png',
   },
   {
     title: 'Urdu Voice Chatbot',
@@ -53,7 +54,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
       </div>
 
       <motion.div
-        className="order-1 lg:order-none flex-1 w-full"
+        className="order-1 lg:order-none flex-1 w-full group relative"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
@@ -73,6 +74,8 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
               <div className="w-32 h-32 rounded-lg bg-gradient-to-br from-blue-500 to-orange-500"></div>
             </div>
           )}
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/36 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute left-4 right-4 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
         </div>
       </motion.div>
 

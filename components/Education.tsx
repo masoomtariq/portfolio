@@ -34,9 +34,9 @@ const educations: EducationItem[] = [
 
 function EducationCard({ education, reverse }: { education: EducationItem; reverse: boolean }) {
   return (
-    <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 relative`}>
+    <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 relative group`}>
       <motion.div
-        className="order-2 md:order-none flex-1"
+        className="order-2 md:order-none flex-1 group relative"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
@@ -75,6 +75,8 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
           </div>
           <p className="text-gray-300">{education.description}</p>
         </div>
+        <div className="absolute inset-x-6 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/28 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
       </motion.div>
 
       <div className="order-1 md:order-none flex items-start md:items-center">

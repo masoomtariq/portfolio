@@ -76,9 +76,18 @@ export function About() {
             </p>
 
             <div className="grid grid-cols-3 gap-8">
-              <Counter end={10} label="Projects Completed" suffix="+" />
-              <Counter end={95} label="Client Accuracy" suffix="%" />
-              <Counter end={1} label="Years of Experience" suffix="+" />
+              <div className="group">
+                <Counter end={10} label="Projects Completed" suffix="+" />
+                <div className="absolute left-0 right-0 -bottom-3 h-4 bg-black/20 blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+              </div>
+              <div className="group">
+                <Counter end={95} label="Client Accuracy" suffix="%" />
+                <div className="absolute left-0 right-0 -bottom-3 h-4 bg-black/20 blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+              </div>
+              <div className="group">
+                <Counter end={1} label="Years of Experience" suffix="+" />
+                <div className="absolute left-0 right-0 -bottom-3 h-4 bg-black/20 blur-2xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+              </div>
             </div>
           </motion.div>
 

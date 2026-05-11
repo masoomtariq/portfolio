@@ -93,14 +93,16 @@ function SkillCard({ skill }: { skill: Skill }) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className={`bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 transition-shadow cursor-pointer ${
+        className={`group relative bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 transition-shadow cursor-pointer ${
           isHovered ? `${skill.borderColor} border-2 shadow-[0_20px_50px_rgba(59,130,246,0.06)]` : 'border-white/10'
-        }`}
+        } overflow-hidden`}
       >
         <div className="flex flex-col items-center text-center gap-3">
           <Icon className="text-white" size={32} />
           <h3 className="text-lg font-semibold text-white">{skill.name}</h3>
         </div>
+        <div className="absolute left-4 right-4 bottom-0 h-12 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute left-6 right-6 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300 pointer-events-none" />
       </div>
 
       {isHovered && (
@@ -127,10 +129,12 @@ function SkillCard({ skill }: { skill: Skill }) {
                   <span className="text-white font-semibold">{skill.percentage}%</span>
                 </div>
                 <div className="h-2 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/10">
-                  <div
-                    className={`h-full bg-gradient-to-r ${skill.barColor} rounded-full transition-all duration-1000 ease-out shadow-[0_0_18px_rgba(255,255,255,0.22)]`}
-                    style={{ width: `${skill.percentage}%` }}
-                  ></div>
+                  <motion.div
+                    className={`h-full bg-gradient-to-r ${skill.barColor} rounded-full shadow-[0_0_18px_rgba(255,255,255,0.22)]`}
+                    initial={{ width: '0%' }}
+                    animate={{ width: `${skill.percentage}%` }}
+                    transition={{ duration: 0.9, ease: 'easeOut' }}
+                  />
                 </div>
               </div>
             </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 
 export function Header() {
@@ -18,8 +19,10 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-md border-b border-white/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-orange-500 rounded-md"></div>
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-white/10">
+              <Image src="/circle_profile_icon.png" alt="Profile" width={36} height={36} className="object-cover" />
+            </div>
             <span className="font-medium text-white">Portfolio</span>
           </div>
 
