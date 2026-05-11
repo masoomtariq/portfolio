@@ -52,7 +52,7 @@ function CertificationCard({ certification, reverse }: { certification: Certific
       } gap-8 items-center mb-20`}
     >
       <div className="flex-1">
-        <div className="relative w-full h-64 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+        <div className="relative w-full h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           <Image
             src={certification.imageSrc}
             alt={certification.title}

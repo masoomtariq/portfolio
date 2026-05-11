@@ -2,7 +2,7 @@ import { Github, Linkedin } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="py-8 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-black/50">
+    <footer className="py-8 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-transparent">
       <div className="container mx-auto max-w-6xl">
         <div className="flex flex-col items-center justify-center gap-4">
           <div className="flex gap-6">

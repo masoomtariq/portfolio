@@ -47,7 +47,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
       } gap-8 items-center mb-20`}
     >
       <div className="flex-1">
-        <div className="relative w-full h-64 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+        <div className="relative w-full h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           {project.imageSrc ? (
             <Image
               src={project.imageSrc}

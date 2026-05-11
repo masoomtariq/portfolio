@@ -11,7 +11,7 @@ import { Footer } from '../components/Footer';
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="relative isolate min-h-screen bg-transparent text-white">
       <Header />
       <Hero />
       <About />

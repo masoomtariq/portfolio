@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "My App",
-  description: "Built with Next.js",
+  title: "M. Masoom Tariq",
+  description: "Full Stack Developer | AI Engineer",
 };
 
 export default function RootLayout({
@@ -12,7 +12,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className="bg-transparent text-white antialiased">{children}</body>
     </html>
   );
 }

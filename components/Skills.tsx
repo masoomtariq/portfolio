@@ -102,29 +102,38 @@ function SkillCard({ skill }: { skill: Skill }) {
       </div>
 
       {isHovered && (
-        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-80 z-50 animate-in fade-in slide-in-from-top-2 duration-300">
-          <div className="bg-gradient-to-br from-gray-900 to-black backdrop-blur-xl rounded-xl p-6 border border-white/20 shadow-2xl">
-            <div className="flex items-center gap-3 mb-4">
-              <Icon className="text-white" size={24} />
-              <h3 className="text-xl font-semibold text-white">{skill.name}</h3>
-            </div>
+        <div className="absolute bottom-full left-1/2 mb-4 w-80 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-300">
+          <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/[0.10] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.68)] backdrop-blur-2xl">
+            <div className="absolute inset-0 bg-gradient-to-br from-white/16 via-white/[0.06] to-white/[0.02]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.10),transparent_30%),radial-gradient(circle_at_80%_25%,rgba(251,146,60,0.09),transparent_28%),radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.06),transparent_45%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.20),rgba(255,255,255,0.05)_35%,rgba(255,255,255,0.12)_65%,rgba(255,255,255,0.05))] opacity-55 mix-blend-screen" />
+            <div className="absolute -left-10 top-4 h-24 w-24 rounded-full bg-blue-500/10 blur-3xl" />
+            <div className="absolute -right-8 bottom-2 h-24 w-24 rounded-full bg-orange-400/10 blur-3xl" />
+            <div className="absolute inset-x-8 top-0 h-px bg-white/30" />
 
-            <p className="text-gray-300 text-sm mb-4 leading-relaxed">{skill.description}</p>
-
-            <div className="space-y-2">
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-400">Proficiency</span>
-                <span className="text-white font-semibold">{skill.percentage}%</span>
+            <div className="relative">
+              <div className="flex items-center gap-3 mb-4">
+                <Icon className="text-white" size={24} />
+                <h3 className="text-xl font-semibold text-white">{skill.name}</h3>
               </div>
-              <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div
-                  className={`h-full bg-gradient-to-r ${skill.barColor} rounded-full transition-all duration-1000 ease-out`}
-                  style={{ width: `${skill.percentage}%` }}
-                ></div>
+
+              <p className="text-gray-200 text-sm mb-4 leading-relaxed">{skill.description}</p>
+
+              <div className="space-y-2">
+                <div className="flex justify-between text-sm">
+                  <span className="text-gray-300">Proficiency</span>
+                  <span className="text-white font-semibold">{skill.percentage}%</span>
+                </div>
+                <div className="h-2 rounded-full overflow-hidden bg-white/10 ring-1 ring-white/10">
+                  <div
+                    className={`h-full bg-gradient-to-r ${skill.barColor} rounded-full transition-all duration-1000 ease-out shadow-[0_0_18px_rgba(255,255,255,0.22)]`}
+                    style={{ width: `${skill.percentage}%` }}
+                  ></div>
+                </div>
               </div>
             </div>
           </div>
-          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-gradient-to-br from-gray-900 to-black border-l border-t border-white/20 rotate-45"></div>
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 border-b border-r border-white/20 bg-white/[0.10] backdrop-blur-2xl" />
         </div>
       )}
     </div>
