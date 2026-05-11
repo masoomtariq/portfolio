@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Brain, Zap, Database, GitBranch, Link, Network, Search, Code } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { containerVariants, itemVariants } from '@/lib/animations';
 
 interface Skill {
   name: string;
@@ -148,11 +150,19 @@ export function Skills() {
           Skills
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <motion.div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {skills.map((skill) => (
-            <SkillCard key={skill.name} skill={skill} />
+            <motion.div key={skill.name} variants={itemVariants}>
+              <SkillCard skill={skill} />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

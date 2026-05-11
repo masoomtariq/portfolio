@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import { Code, Brain, Layers } from 'lucide-react';
+import { slideInFromLeft, slideInFromRight, containerVariants, itemVariants } from '@/lib/animations';
 
 function Counter({ end, label, suffix = '' }: { end: number; label: string; suffix?: string }) {
   const [count, setCount] = useState(0);
@@ -62,7 +64,12 @@ export function About() {
         </h2>
 
         <div className="grid md:grid-cols-2 gap-12 items-start">
-          <div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={slideInFromLeft}
+          >
             <p className="text-xl text-gray-300 mb-12 leading-relaxed">
               I am a software engineer with a strong focus on backend architecture and artificial intelligence.
               I bridge the gap between complex algorithms and intuitive user experiences.
@@ -73,10 +80,19 @@ export function About() {
               <Counter end={95} label="Client Accuracy" suffix="%" />
               <Counter end={1} label="Years of Experience" suffix="+" />
             </div>
-          </div>
+          </motion.div>
 
-          <div className="space-y-4">
-            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]">
+          <motion.div
+            className="space-y-4"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+          >
+            <motion.div
+              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]"
+              variants={itemVariants}
+            >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
                   <Code className="text-blue-500" size={24} />
@@ -86,9 +102,12 @@ export function About() {
                   <p className="text-gray-400">Scalable systems</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)]">
+            <motion.div
+              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)]"
+              variants={itemVariants}
+            >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
                   <Brain className="text-orange-500" size={24} />
@@ -98,9 +117,12 @@ export function About() {
                   <p className="text-gray-400">Generative AI</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]">
+            <motion.div
+              className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transition-shadow hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)]"
+              variants={itemVariants}
+            >
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
                   <Layers className="text-blue-500" size={24} />
@@ -110,8 +132,8 @@ export function About() {
                   <p className="text-gray-400">End-to-end</p>
                 </div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

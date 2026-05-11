@@ -1,5 +1,9 @@
+"use client";
+
 import Image from 'next/image';
+import { motion } from 'motion/react';
 import { Github, ExternalLink } from 'lucide-react';
+import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
 
 interface Project {
   title: string;
@@ -48,7 +52,13 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
         <h3 className="text-3xl font-bold text-white">{project.title}</h3>
       </div>
 
-      <div className="order-1 lg:order-none flex-1 w-full">
+      <motion.div
+        className="order-1 lg:order-none flex-1 w-full"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reverse ? slideInFromRight : slideInFromLeft}
+      >
         <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           {project.imageSrc ? (
             <Image
@@ -64,9 +74,15 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
 
-      <div className="order-2 lg:order-none flex-1 space-y-4 w-full">
+      <motion.div
+        className="order-2 lg:order-none flex-1 space-y-4 w-full"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reverse ? slideInFromLeft : slideInFromRight}
+      >
         <h3 className="hidden text-3xl font-bold text-white md:block">{project.title}</h3>
         <p className="text-gray-400 leading-relaxed">{project.description}</p>
 
@@ -101,7 +117,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
             View Project
           </a>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

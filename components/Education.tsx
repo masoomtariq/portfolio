@@ -1,5 +1,9 @@
+"use client";
+
 import Image from 'next/image';
+import { motion } from 'motion/react';
 import { GraduationCap } from 'lucide-react';
+import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
 
 interface EducationItem {
   institution: string;
@@ -31,7 +35,13 @@ const educations: EducationItem[] = [
 function EducationCard({ education, reverse }: { education: EducationItem; reverse: boolean }) {
   return (
     <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 relative`}>
-      <div className="order-2 md:order-none flex-1">
+      <motion.div
+        className="order-2 md:order-none flex-1"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reverse ? slideInFromRight : slideInFromLeft}
+      >
         <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 text-left">
           <div className={`flex ${reverse ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-4 mb-4`}>
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
@@ -65,7 +75,7 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
           </div>
           <p className="text-gray-300">{education.description}</p>
         </div>
-      </div>
+      </motion.div>
 
       <div className="order-1 md:order-none flex items-start md:items-center">
         <div className="flex flex-col items-center">

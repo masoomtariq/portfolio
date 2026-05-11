@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Send } from 'lucide-react';
+import { containerVariants, itemVariants } from '@/lib/animations';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -54,8 +56,15 @@ export function Contact() {
           Contact Me
         </h2>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
+        <motion.form
+          onSubmit={handleSubmit}
+          className="space-y-6"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          <motion.div variants={itemVariants}>
             <label htmlFor="name" className="block text-gray-300 mb-2">
               Name
             </label>
@@ -69,9 +78,9 @@ export function Contact() {
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="Your name"
             />
-          </div>
+          </motion.div>
 
-          <div>
+          <motion.div variants={itemVariants}>
             <label htmlFor="email" className="block text-gray-300 mb-2">
               Email
             </label>
@@ -85,9 +94,9 @@ export function Contact() {
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors"
               placeholder="your.email@example.com"
             />
-          </div>
+          </motion.div>
 
-          <div>
+          <motion.div variants={itemVariants}>
             <label htmlFor="message" className="block text-gray-300 mb-2">
               Message
             </label>
@@ -101,23 +110,24 @@ export function Contact() {
               className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition-colors resize-none"
               placeholder="Your message..."
             />
-          </div>
+          </motion.div>
 
-          <button
+          <motion.button
+            variants={itemVariants}
             type="submit"
             disabled={isSubmitting}
             className="w-full px-8 py-4 bg-gradient-to-r from-blue-600 to-orange-600 hover:from-blue-500 hover:to-orange-500 text-white rounded-lg transition-all duration-300 transform hover:scale-105 flex items-center justify-center gap-2"
           >
             <Send size={20} />
             {isSubmitting ? 'Sending...' : 'Send Message'}
-          </button>
+          </motion.button>
 
           {submitStatus === 'success' ? (
             <p className="text-sm text-emerald-400 text-center">Message sent successfully.</p>
           ) : submitStatus === 'error' ? (
             <p className="text-sm text-red-400 text-center">Something went wrong. Please try again.</p>
           ) : null}
-        </form>
+        </motion.form>
       </div>
     </section>
   );

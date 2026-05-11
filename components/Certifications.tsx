@@ -1,5 +1,9 @@
+"use client";
+
 import Image from 'next/image';
+import { motion } from 'motion/react';
 import { Award, ExternalLink } from 'lucide-react';
+import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
 
 interface Certification {
   title: string;
@@ -51,7 +55,13 @@ function CertificationCard({ certification, reverse }: { certification: Certific
         <h3 className="text-2xl font-bold text-white mb-1">{certification.title}</h3>
       </div>
 
-      <div className="order-1 lg:order-none flex-1 w-full">
+      <motion.div
+        className="order-1 lg:order-none flex-1 w-full"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reverse ? slideInFromRight : slideInFromLeft}
+      >
         <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           <Image
             src={certification.imageSrc}
@@ -61,9 +71,15 @@ function CertificationCard({ certification, reverse }: { certification: Certific
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         </div>
-      </div>
+      </motion.div>
 
-      <div className="order-2 lg:order-none flex-1 space-y-4 w-full">
+      <motion.div
+        className="order-2 lg:order-none flex-1 space-y-4 w-full"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reverse ? slideInFromLeft : slideInFromRight}
+      >
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
             <Award className="text-orange-500" size={20} />
@@ -93,7 +109,7 @@ function CertificationCard({ certification, reverse }: { certification: Certific
             Verify
           </a>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

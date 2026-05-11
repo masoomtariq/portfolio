@@ -1,3 +1,5 @@
+"use client";
+
 interface ExperienceItem {
   company: string;
   position: string;
@@ -5,6 +7,9 @@ interface ExperienceItem {
   description: string;
   responsibilities: string[];
 }
+
+import { motion } from 'motion/react';
+import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
 
 const experiences: ExperienceItem[] = [
   {
@@ -43,7 +48,13 @@ const experiences: ExperienceItem[] = [
 function ExperienceCard({ experience, reverse }: { experience: ExperienceItem; reverse: boolean }) {
   return (
     <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 relative`}>
-      <div className="order-2 md:order-none flex-1">
+      <motion.div
+        className="order-2 md:order-none flex-1"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={reverse ? slideInFromRight : slideInFromLeft}
+      >
         <div className={`bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
           <h3 className="text-2xl font-bold text-white mb-2">{experience.position}</h3>
           <h4 className="text-lg text-blue-500 mb-2">{experience.company}</h4>
@@ -57,7 +68,7 @@ function ExperienceCard({ experience, reverse }: { experience: ExperienceItem; r
             ))}
           </ul>
         </div>
-      </div>
+      </motion.div>
 
       <div className="order-1 md:order-none flex items-start md:items-center">
         <div className="flex flex-col items-center">
