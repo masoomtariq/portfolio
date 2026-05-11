@@ -60,7 +60,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
         viewport={{ once: true, amount: 0.2 }}
         variants={reverse ? slideInFromRight : slideInFromLeft}
       >
-        <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
+        <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           {project.imageSrc ? (
             <Image
               src={project.imageSrc}
@@ -105,7 +105,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2 bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white rounded-lg transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
+            className="px-6 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-600 text-white rounded-lg transition-all duration-300 transition-shadow hover:shadow-[0_12px_40px_rgba(59,130,246,0.18)] flex items-center gap-2"
           >
             <Github size={18} />
             View Github
@@ -114,7 +114,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-2 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white rounded-lg transition-all duration-300 transform hover:scale-105 inline-flex items-center gap-2"
+            className="px-6 py-2 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white rounded-lg transition-all duration-300 transition-shadow hover:shadow-[0_12px_40px_rgba(251,146,60,0.18)] flex items-center gap-2"
           >
             <ExternalLink size={18} />
             View Project
