@@ -42,14 +42,14 @@ const experiences: ExperienceItem[] = [
 
 function ExperienceCard({ experience, reverse }: { experience: ExperienceItem; reverse: boolean }) {
   return (
-    <div className={`flex ${reverse ? 'flex-row-reverse' : 'flex-row'} gap-8 relative`}>
-      <div className={`flex-1 ${reverse ? 'text-left' : 'text-right'}`}>
-        <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300">
+    <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 relative`}>
+      <div className="order-2 md:order-none flex-1">
+        <div className={`bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-blue-500/50 transition-all duration-300 text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
           <h3 className="text-2xl font-bold text-white mb-2">{experience.position}</h3>
           <h4 className="text-lg text-blue-500 mb-2">{experience.company}</h4>
           <p className="text-sm text-gray-400 mb-3">{experience.period}</p>
           <p className="text-gray-300 mb-4">{experience.description}</p>
-          <ul className={`space-y-2 ${reverse ? 'text-left' : 'text-right'}`}>
+          <ul className={`space-y-2 text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
             {experience.responsibilities.map((resp, idx) => (
               <li key={idx} className="text-sm text-gray-400">
                 {resp}
@@ -59,12 +59,14 @@ function ExperienceCard({ experience, reverse }: { experience: ExperienceItem; r
         </div>
       </div>
 
-      <div className="flex flex-col items-center">
-        <div className="w-4 h-4 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 ring-4 ring-blue-500/20"></div>
-        <div className="w-0.5 h-full bg-gradient-to-b from-blue-500/50 to-transparent"></div>
+      <div className="order-1 md:order-none flex items-start md:items-center">
+        <div className="flex flex-col items-center">
+          <div className="w-4 h-4 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 ring-4 ring-blue-500/20"></div>
+          <div className="w-0.5 h-full bg-gradient-to-b from-blue-500/50 to-transparent md:h-48"></div>
+        </div>
       </div>
 
-      <div className="flex-1"></div>
+      <div className="hidden md:block md:flex-1"></div>
     </div>
   );
 }

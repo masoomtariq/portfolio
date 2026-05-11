@@ -30,10 +30,10 @@ const educations: EducationItem[] = [
 
 function EducationCard({ education, reverse }: { education: EducationItem; reverse: boolean }) {
   return (
-    <div className={`flex ${reverse ? 'flex-row-reverse' : 'flex-row'} gap-8 relative`}>
-      <div className={`flex-1 ${reverse ? 'text-left' : 'text-right'}`}>
-        <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300">
-          <div className={`flex ${reverse ? 'flex-row' : 'flex-row-reverse'} items-start gap-4 mb-4`}>
+    <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'} gap-8 relative`}>
+      <div className="order-2 md:order-none flex-1">
+        <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 text-left">
+          <div className={`flex ${reverse ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-4 mb-4`}>
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
               {education.institution === 'Virtual University of Pakistan' ? (
                 <Image
@@ -55,7 +55,7 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
                 <GraduationCap className="text-white" size={24} />
               )}
             </div>
-            <div className={reverse ? 'text-left' : 'text-right'}>
+            <div className={`text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
               <h3 className="text-xl font-bold text-white mb-1">{education.institution}</h3>
               <h4 className="text-lg text-blue-500 mb-1">
                 {education.degree} - {education.field}
@@ -67,12 +67,14 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
         </div>
       </div>
 
-      <div className="flex flex-col items-center">
-        <div className="w-4 h-4 rounded-full bg-gradient-to-br from-orange-500 to-blue-500 ring-4 ring-orange-500/20"></div>
-        <div className="w-0.5 h-full bg-gradient-to-b from-orange-500/50 to-transparent"></div>
+      <div className="order-1 md:order-none flex items-start md:items-center">
+        <div className="flex flex-col items-center">
+          <div className="w-4 h-4 rounded-full bg-gradient-to-br from-orange-500 to-blue-500 ring-4 ring-orange-500/20"></div>
+          <div className="w-0.5 h-full bg-gradient-to-b from-orange-500/50 to-transparent md:h-48"></div>
+        </div>
       </div>
 
-      <div className="flex-1"></div>
+      <div className="hidden md:block md:flex-1"></div>
     </div>
   );
 }

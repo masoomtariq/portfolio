@@ -1,12 +1,16 @@
 "use client";
 
-import { Menu } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 
 export function Header() {
+  const [open, setOpen] = useState(false);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+      setOpen(false);
     }
   };
 
@@ -43,11 +47,31 @@ export function Header() {
             </button>
           </nav>
 
-          <button className="md:hidden text-white">
-            <Menu size={24} />
+          <button
+            onClick={() => setOpen((s) => !s)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="md:hidden text-white p-2 rounded-md"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
+
+      {open && (
+        <div className="md:hidden">
+          <div className="absolute left-4 right-4 mt-2 bg-black/60 backdrop-blur-sm rounded-lg border border-white/10 p-4 z-50">
+            <nav className="flex flex-col gap-3">
+              <button onClick={() => scrollToSection('about')} className="text-gray-200 text-left py-2">About</button>
+              <button onClick={() => scrollToSection('skills')} className="text-gray-200 text-left py-2">Skills</button>
+              <button onClick={() => scrollToSection('projects')} className="text-gray-200 text-left py-2">Projects</button>
+              <button onClick={() => scrollToSection('experience')} className="text-gray-200 text-left py-2">Experience</button>
+              <button onClick={() => scrollToSection('education')} className="text-gray-200 text-left py-2">Education</button>
+              <button onClick={() => scrollToSection('certifications')} className="text-gray-200 text-left py-2">Certifications</button>
+              <button onClick={() => scrollToSection('contact')} className="text-gray-200 text-left py-2">Contact</button>
+            </nav>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

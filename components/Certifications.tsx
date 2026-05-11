@@ -46,13 +46,13 @@ const certifications: Certification[] = [
 
 function CertificationCard({ certification, reverse }: { certification: Certification; reverse: boolean }) {
   return (
-    <div
-      className={`flex flex-col ${
-        reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'
-      } gap-8 items-center mb-20`}
-    >
-      <div className="flex-1">
-        <div className="relative w-full h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+    <div className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 items-center mb-20`}>
+      <div className="w-full md:hidden">
+        <h3 className="text-2xl font-bold text-white mb-1">{certification.title}</h3>
+      </div>
+
+      <div className="order-1 lg:order-none flex-1 w-full">
+        <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           <Image
             src={certification.imageSrc}
             alt={certification.title}
@@ -63,13 +63,13 @@ function CertificationCard({ certification, reverse }: { certification: Certific
         </div>
       </div>
 
-      <div className="flex-1 space-y-4">
+      <div className="order-2 lg:order-none flex-1 space-y-4 w-full">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
             <Award className="text-orange-500" size={20} />
           </div>
           <div>
-            <h3 className="text-2xl font-bold text-white mb-1">{certification.title}</h3>
+            <h3 className="hidden text-2xl font-bold text-white mb-1 md:block">{certification.title}</h3>
             <p className="text-blue-500">{certification.issuer}</p>
             <p className="text-sm text-gray-400">{certification.date}</p>
           </div>

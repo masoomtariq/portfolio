@@ -42,12 +42,14 @@ const projects: Project[] = [
 function ProjectCard({ project, reverse }: { project: Project; reverse: boolean }) {
   return (
     <div
-      className={`flex flex-col ${
-        reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'
-      } gap-8 items-center mb-20`}
+      className={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-8 items-center mb-20`}
     >
-      <div className="flex-1">
-        <div className="relative w-full h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
+      <div className="w-full md:hidden">
+        <h3 className="text-3xl font-bold text-white">{project.title}</h3>
+      </div>
+
+      <div className="order-1 lg:order-none flex-1 w-full">
+        <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20">
           {project.imageSrc ? (
             <Image
               src={project.imageSrc}
@@ -64,8 +66,8 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
         </div>
       </div>
 
-      <div className="flex-1 space-y-4">
-        <h3 className="text-3xl font-bold text-white">{project.title}</h3>
+      <div className="order-2 lg:order-none flex-1 space-y-4 w-full">
+        <h3 className="hidden text-3xl font-bold text-white md:block">{project.title}</h3>
         <p className="text-gray-400 leading-relaxed">{project.description}</p>
 
         <div className="flex flex-wrap gap-2">
@@ -79,7 +81,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
           ))}
         </div>
 
-        <div className="flex gap-4 pt-4">
+        <div className="flex gap-4 pt-4 flex-wrap">
           <a
             href={project.githubUrl}
             target="_blank"
