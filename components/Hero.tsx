@@ -113,7 +113,7 @@ export function Hero() {
 
           <div className="flex gap-6">
             <a
-              href="https://github.com"
+              href="https://github.com/masoomtariq"
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
@@ -121,7 +121,7 @@ export function Hero() {
               <Github className="text-white" size={20} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/masoom-tariq-b0aa89291/"
               target="_blank"
               rel="noopener noreferrer"
               className="w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
@@ -129,7 +129,7 @@ export function Hero() {
               <Linkedin className="text-blue-500" size={20} />
             </a>
             <a
-              href="mailto:contact@example.com"
+              href="mailto:mmasoomtariq@gmail.com"
               className="w-12 h-12 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all duration-300 transform hover:scale-110"
             >
               <Mail className="text-orange-500" size={20} />

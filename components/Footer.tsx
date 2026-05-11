@@ -1,4 +1,4 @@
-import { Github, Linkedin } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -7,7 +7,7 @@ export function Footer() {
         <div className="flex flex-col items-center justify-center gap-4">
           <div className="flex gap-6">
             <a
-              href="https://github.com"
+              href="https://github.com/masoomtariq"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -15,12 +15,18 @@ export function Footer() {
               <Github size={24} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/masoom-tariq-b0aa89291/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
             >
               <Linkedin size={24} />
+            </a>
+            <a
+              href="mailto:mmasoomtariq@gmail.com"
+              className="text-gray-400 hover:text-white transition-colors"
+            >
+              <Mail size={24} />
             </a>
           </div>
           <p className="text-gray-400 text-sm">
