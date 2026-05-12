@@ -1,3 +1,5 @@
+import type { Variants } from 'motion/react';
+
 // Scroll animation variants for Framer Motion
 export const slideInFromBottom = {
   hidden: {
@@ -12,7 +14,7 @@ export const slideInFromBottom = {
       ease: 'easeOut',
     },
   },
-};
+} satisfies Variants;
 
 export const slideInFromLeft = {
   hidden: {
@@ -27,7 +29,7 @@ export const slideInFromLeft = {
       ease: 'easeOut',
     },
   },
-};
+} satisfies Variants;
 
 export const slideInFromRight = {
   hidden: {
@@ -42,7 +44,7 @@ export const slideInFromRight = {
       ease: 'easeOut',
     },
   },
-};
+} satisfies Variants;
 
 export const containerVariants = {
   hidden: { opacity: 0 },
@@ -53,7 +55,7 @@ export const containerVariants = {
       delayChildren: 0.2,
     },
   },
-};
+} satisfies Variants;
 
 export const itemVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -65,4 +67,4 @@ export const itemVariants = {
       ease: 'easeOut',
     },
   },
-};
+} satisfies Variants;
