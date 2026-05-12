@@ -1,5 +1,5 @@
 import "./globals.css";
-import StarfieldBackgroundWrapper from "@/components/StarfieldBackgroundWrapper";
+import BackgroundStack from "@/components/BackgroundStack";
 
 export const metadata = {
   title: "M. Masoom Tariq",
@@ -13,9 +13,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-transparent text-white antialiased">
-        <StarfieldBackgroundWrapper />
-        {children}
+      <body className="relative isolate bg-transparent text-white antialiased">
+        <BackgroundStack />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

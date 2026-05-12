@@ -10,13 +10,13 @@ interface Star {
 }
 
 export function StarField({
-  stars = 380,
-  speed = 3,
+  stars = 140,
+  speed = 2,
   spread = 6,
   focal = 1.2,
   twinkle = 0.28,
   trail = 0.75,
-  size = 2.6,
+  size = 2,
   fadeInRange = 4,
   reverseFly = false,
   followCursor = false,
@@ -54,7 +54,7 @@ export function StarField({
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       
-      ctx.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     setCanvasSize();
@@ -97,7 +97,6 @@ export function StarField({
 
       // Clear canvas
       ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "lighter";
 
       ctx.fillStyle = starColor;
 
@@ -140,15 +139,12 @@ export function StarField({
 
         // Draw star
         ctx.globalAlpha = Math.max(0.18, alpha);
-        ctx.shadowColor = starColor;
-        ctx.shadowBlur = 10;
         ctx.beginPath();
         ctx.arc(x, y, visibleRadius, 0, Math.PI * 2);
         ctx.fill();
       }
 
       ctx.globalAlpha = 1;
-      ctx.shadowBlur = 0;
       animationFrameId = requestAnimationFrame(animate);
     };
 
@@ -175,7 +171,6 @@ export function StarField({
         pointerEvents: "none",
         zIndex: 0,
         opacity: 0.95,
-        mixBlendMode: "screen",
       }}
     />
   );

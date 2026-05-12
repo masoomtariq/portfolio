@@ -17,25 +17,11 @@ body::before {
 	position: fixed;
 	inset: 0;
 	pointer-events: none;
-	background:
-		radial-gradient(circle at 18% 20%, rgba(30, 64, 175, 0.42), transparent 28%),
-		radial-gradient(circle at 82% 24%, rgba(251, 146, 60, 0.24), transparent 26%),
-		radial-gradient(circle at 50% 82%, rgba(11, 18, 32, 0.95), transparent 42%),
-		linear-gradient(135deg, #020203 0%, #06101d 48%, #0b1326 78%, #120b07 100%);
-	background-attachment: fixed;
-	z-index: 0;
 }
 
 body::after {
 	content: '';
 	position: fixed;
-	inset: 0;
-	pointer-events: none;
-	background:
-		radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05), transparent 58%),
-		radial-gradient(circle at 30% 70%, rgba(30, 64, 175, 0.12), transparent 20%),
-		radial-gradient(circle at 70% 35%, rgba(251, 146, 60, 0.1), transparent 18%);
-	mix-blend-mode: screen;
-	opacity: 0.7;
-	z-index: 1;
+		position: relative;
+		margin: 0;
 }
