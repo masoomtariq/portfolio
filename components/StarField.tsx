@@ -10,17 +10,17 @@ interface Star {
 }
 
 export function StarField({
-  stars = 140,
-  speed = 2,
-  spread = 6,
+  stars = 210,
+  speed = 1.4,
+  spread = 4.5,
   focal = 1.2,
   twinkle = 0.28,
   trail = 0.75,
-  size = 2,
-  fadeInRange = 4,
+  size = 2.9,
+  fadeInRange = 6,
   reverseFly = false,
   followCursor = false,
-  starColor = "#ff8533",
+  starColor = "#fff4e2",
 }: {
   stars?: number;
   speed?: number;
@@ -44,7 +44,7 @@ export function StarField({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     // Set canvas size
     const setCanvasSize = () => {
@@ -135,10 +135,10 @@ export function StarField({
           sizeVal *
           (1 - star.z) *
           (1 + Math.sin(star.tw) * clamp(twinkle, 0, 1));
-        const visibleRadius = Math.max(0.6, radius);
+        const visibleRadius = Math.max(1.1, radius);
 
         // Draw star
-        ctx.globalAlpha = Math.max(0.18, alpha);
+        ctx.globalAlpha = Math.max(0.5, alpha);
         ctx.beginPath();
         ctx.arc(x, y, visibleRadius, 0, Math.PI * 2);
         ctx.fill();
