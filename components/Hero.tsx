@@ -2,10 +2,17 @@
 
 import Image from 'next/image';
 import { motion } from 'motion/react';
+import { motion as fm } from 'framer-motion';
 import { Github, Linkedin, Mail, MapPin, GraduationCap, Briefcase, Award } from 'lucide-react';
 import { TypingAnimation } from './ui/typing-animation';
 
 export function Hero() {
+  const profileBorderFx = {
+    duration: 6,
+    blur: 2,
+    margin: 3,
+  };
+
   const scrollToContact = () => {
     const element = document.getElementById('contact');
     if (element) {
@@ -75,17 +82,40 @@ export function Hero() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
           >
-            <div className="w-64 h-64 rounded-full overflow-hidden ring-4 ring-blue-500/50 ring-offset-4 ring-offset-black transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
-              <Image
-                src="/Profile%20image.png"
-                alt="M. Masoom Tariq"
-                width={256}
-                height={256}
-                className="w-full h-full object-cover"
-                priority
+            <div className="relative w-64 h-64 rounded-full overflow-hidden transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
+              <fm.div
+                className="absolute -inset-10"
+                style={{
+                  background: 'conic-gradient(from 0deg, transparent 210deg, color-mix(in srgb, var(--primary) 75%, var(--secondary) 25%) 300deg, var(--secondary) 340deg, color-mix(in srgb, var(--primary) 85%, white 15%) 360deg)',
+                }}
+                initial={{ rotate: 0 }}
+                animate={{ rotate: 360 }}
+                transition={{
+                  duration: profileBorderFx.duration,
+                  ease: 'linear',
+                  repeat: Infinity,
+                }}
               />
-              <div className="absolute inset-x-0 -bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <div className="absolute left-2 right-2 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+              <div
+                className="absolute inset-0 rounded-full border border-white/15"
+                style={{
+                  margin: `${profileBorderFx.margin}px`,
+                  backdropFilter: `blur(${profileBorderFx.blur}px)`,
+                  backgroundColor: 'rgba(6, 16, 29, 0.35)',
+                }}
+              />
+              <div className="absolute inset-2 rounded-full overflow-hidden">
+                <Image
+                  src="/Profile%20image.png"
+                  alt="M. Masoom Tariq"
+                  width={256}
+                  height={256}
+                  className="w-full h-full object-cover"
+                  priority
+                />
+                <div className="absolute inset-x-0 -bottom-0 h-16 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute left-2 right-2 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300" />
+              </div>
             </div>
           </motion.div>
 

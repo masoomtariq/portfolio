@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Brain, Zap, Database, GitBranch, Link, Network, Search, Code } from 'lucide-react';
+import { Brain, Zap, Database, GitBranch } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { containerVariants, itemVariants } from '@/lib/animations';
 
@@ -10,7 +10,7 @@ interface Skill {
   name: string;
   percentage: number;
   icon: LucideIcon;
-  borderColor: string;
+  glowColor: string;
   barColor: string;
   description: string;
 }
@@ -20,7 +20,7 @@ const skills: Skill[] = [
     name: 'Agentic AI',
     percentage: 87,
     icon: Brain,
-    borderColor: 'border-purple-500',
+    glowColor: 'from-purple-400 to-purple-600',
     barColor: 'from-purple-500 to-purple-600',
     description: 'Advanced AI agent systems with autonomous decision-making capabilities',
   },
@@ -28,7 +28,7 @@ const skills: Skill[] = [
     name: 'Fast API',
     percentage: 93,
     icon: Zap,
-    borderColor: 'border-teal-500',
+    glowColor: 'from-cyan-400 to-teal-500',
     barColor: 'from-teal-500 to-teal-600',
     description: 'High-performance Python web framework for APIs',
   },
@@ -36,7 +36,7 @@ const skills: Skill[] = [
     name: 'NoSQL Databases',
     percentage: 90,
     icon: Database,
-    borderColor: 'border-green-500',
+    glowColor: 'from-green-400 to-green-600',
     barColor: 'from-green-500 to-green-600',
     description: 'MongoDB and Redis for scalable applications',
   },
@@ -44,39 +44,39 @@ const skills: Skill[] = [
     name: 'Git & Github',
     percentage: 92,
     icon: GitBranch,
-    borderColor: 'border-orange-500',
+    glowColor: 'from-orange-400 to-orange-600',
     barColor: 'from-orange-500 to-orange-600',
     description: 'Version control and collaborative development',
   },
   {
     name: 'LangChain',
     percentage: 88,
-    icon: Link,
-    borderColor: 'border-blue-500',
+    icon: Brain,
+    glowColor: 'from-blue-400 to-blue-600',
     barColor: 'from-blue-500 to-blue-600',
     description: 'Framework for developing LLM applications',
   },
   {
     name: 'LangGraph',
     percentage: 85,
-    icon: Network,
-    borderColor: 'border-indigo-500',
+    icon: Database,
+    glowColor: 'from-indigo-400 to-indigo-600',
     barColor: 'from-indigo-500 to-indigo-600',
     description: 'Graph-based workflow orchestration for AI agents',
   },
   {
     name: 'RAG',
     percentage: 80,
-    icon: Search,
-    borderColor: 'border-emerald-500',
+    icon: Zap,
+    glowColor: 'from-emerald-400 to-emerald-600',
     barColor: 'from-emerald-500 to-emerald-600',
     description: 'Retrieve external data, inject into prompt, generate grounded LLM responses, Ideal in Chatbot',
   },
   {
     name: 'Next.js',
     percentage: 70,
-    icon: Code,
-    borderColor: 'border-slate-400',
+    icon: GitBranch,
+    glowColor: 'from-slate-400 to-slate-500',
     barColor: 'from-slate-400 to-slate-500',
     description: 'Hybrid React framework for frontend development, enabling server-first rendering',
   },
@@ -87,26 +87,53 @@ function SkillCard({ skill }: { skill: Skill }) {
   const Icon = skill.icon;
 
   return (
-    <div
+    <motion.div
       className="relative"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
+      {/* Glow effect background */}
+      {isHovered && (
+        <div
+          className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${skill.glowColor} opacity-50 blur-2xl -z-10 scale-110`}
+        />
+      )}
+
+      {/* Main card */}
       <div
-        className={`group relative bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(0,0,0,0.18)] cursor-pointer ${
-          isHovered ? `${skill.borderColor} border-2 shadow-[0_20px_50px_rgba(59,130,246,0.06)]` : 'border-white/10'
-        } overflow-hidden`}
+        className={`relative h-48 sm:h-56 rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-4 cursor-pointer backdrop-blur-sm overflow-hidden ${
+          isHovered
+            ? `bg-white/[0.08] border-transparent shadow-[0_0_50px_rgba(59,130,246,0.5)]`
+            : 'bg-white/[0.03] border-white/15 shadow-none'
+        }`}
       >
-        <div className="flex flex-col items-center text-center gap-3">
-          <Icon className="text-white" size={32} />
-          <h3 className="text-lg font-semibold text-white">{skill.name}</h3>
-        </div>
-        <div className="absolute left-4 right-4 bottom-0 h-12 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-90 transition-opacity duration-300 pointer-events-none" />
-        <div className="absolute left-6 right-6 -bottom-6 h-6 bg-black/20 blur-3xl opacity-0 group-hover:opacity-80 transition-opacity duration-300 pointer-events-none" />
+        {/* Icon */}
+        <Icon
+          size={56}
+          className={`transition-all duration-300 ${
+            isHovered ? 'text-white drop-shadow-lg scale-110' : 'text-white/70'
+          }`}
+        />
+
+        {/* Name */}
+        <h3
+          className={`text-lg font-semibold transition-all duration-300 text-center px-3 ${
+            isHovered ? 'text-white' : 'text-white/80'
+          }`}
+        >
+          {skill.name}
+        </h3>
       </div>
 
+      {/* Hover Tooltip */}
       {isHovered && (
-        <div className="absolute bottom-full left-1/2 mb-4 w-80 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <motion.div
+          className="absolute bottom-full left-1/2 mb-4 w-80 -translate-x-1/2 z-50"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 10 }}
+          transition={{ duration: 0.2 }}
+        >
           <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-white/[0.10] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.68)] backdrop-blur-2xl">
             <div className="absolute inset-0 bg-gradient-to-br from-white/16 via-white/[0.06] to-white/[0.02]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(59,130,246,0.10),transparent_30%),radial-gradient(circle_at_80%_25%,rgba(251,146,60,0.09),transparent_28%),radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.06),transparent_45%)]" />
@@ -140,9 +167,9 @@ function SkillCard({ skill }: { skill: Skill }) {
             </div>
           </div>
           <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 rotate-45 border-b border-r border-white/20 bg-white/[0.10] backdrop-blur-2xl" />
-        </div>
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
