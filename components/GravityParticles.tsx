@@ -10,9 +10,9 @@ type Props = {
 };
 
 export default function GravityParticles({
-  particleCount = 120,
+  particleCount = 80,
   color = "244, 140, 6",
-  gravity = 0.4,
+  gravity = 0.28,
   interactive = true,
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -22,6 +22,8 @@ export default function GravityParticles({
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+
+    const mobileBreakpoint = 640; // px
 
     // Cap DPR to avoid huge render cost on very high DPI screens
     const getDPR = () => Math.min(window.devicePixelRatio || 1, 1.5);
@@ -54,15 +56,16 @@ export default function GravityParticles({
     const particles: P[] = [];
 
     const makeParticle = (): P => {
-      // Distribute across screen
       const px = Math.random() * w;
       const py = Math.random() * h;
-      // gentle horizontal drift
-      const vx = (Math.random() - 0.5) * 0.6; 
-      // gravity controls vertical drift amplitude; center around 0 so they move both ways
-      const vy = (Math.random() - 0.5) * gravity * 1.5;
-      const size = Math.random() * 2.6 + 0.8;
-      const alpha = Math.random() * 0.5 + 0.4;
+      const isMobile = w < mobileBreakpoint;
+      // horizontal drift: slower on mobile
+      const vx = (Math.random() - 0.5) * (isMobile ? 0.14 : 0.28);
+      // vertical drift amplitude scaled by gravity and reduced on mobile
+      const vy = (Math.random() - 0.5) * gravity * (isMobile ? 0.6 : 1.0);
+      // smaller particles on mobile
+      const size = (Math.random() * 2.6 + 0.8) * (isMobile ? 0.5 : 0.72);
+      const alpha = Math.random() * (isMobile ? 0.4 : 0.45) + 0.35;
       return { x: px, y: py, vx, vy, size, alpha };
     };
 
@@ -71,8 +74,13 @@ export default function GravityParticles({
       for (let i = 0; i < count; i++) particles.push(makeParticle());
     };
 
+    const calcCount = () => {
+      const isMobile = window.innerWidth < mobileBreakpoint;
+      return isMobile ? Math.max(6, Math.floor(particleCount * 0.35)) : particleCount;
+    };
+
     // Mouse repel
-    const mouse = { x: -9999, y: -9999, radius: Math.min(160, Math.max(100, Math.min(w, h) * 0.12)) };
+    const mouse = { x: -9999, y: -9999, radius: Math.min(160, Math.max(100, Math.min(window.innerWidth, window.innerHeight) * 0.12)) };
     const handleMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
@@ -82,18 +90,20 @@ export default function GravityParticles({
       mouse.y = -9999;
     };
 
+    const onResize = () => {
+      resize();
+      initParticles(calcCount());
+    };
+
     if (interactive) window.addEventListener("mousemove", handleMove);
     window.addEventListener("mouseleave", handleLeave);
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
 
     resize();
-    initParticles(particleCount);
+    initParticles(calcCount());
 
     let raf = 0;
     let lastTime = performance.now();
-
-    // We allow a lightweight frame-skipping if the tab is slow
-    const FRAME_SKIP_MS = 16; // aim ~60fps but allow skipping
 
     const step = (t: number) => {
       const dt = t - lastTime;
@@ -103,40 +113,34 @@ export default function GravityParticles({
       }
       lastTime = t;
 
-      // Clear
       ctx.clearRect(0, 0, w, h);
 
-      // Draw each particle
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Update position
         p.x += p.vx * (dt / 16);
         p.y += p.vy * (dt / 16);
 
-        // small pseudo-gravity oscillation to simulate gentle float
-        p.vy += Math.sin((t + i * 17) * 0.0005) * 0.02;
+        const mobileNow = w < mobileBreakpoint;
+        p.vy += Math.sin((t + i * 17) * (mobileNow ? 0.00045 : 0.00045)) * (mobileNow ? 0.003 : 0.008);
 
-        // Wrap around
         if (p.x < 0) p.x += w;
         else if (p.x > w) p.x -= w;
         if (p.y < 0) p.y += h;
         else if (p.y > h) p.y -= h;
 
-        // Mouse repel
         if (interactive && mouse.x !== -9999) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < mouse.radius && dist > 0.0001) {
-            const force = (1 - dist / mouse.radius) * 0.85;
-            // push particle away
-            p.x += (dx / dist) * force * 6;
-            p.y += (dy / dist) * force * 6;
+            const force = (1 - dist / mouse.radius) * (mobileNow ? 0.45 : 0.6);
+            const pushStrength = mobileNow ? 1.8 : 3;
+            p.x += (dx / dist) * force * pushStrength;
+            p.y += (dy / dist) * force * pushStrength;
           }
         }
 
-        // Draw
         ctx.globalAlpha = p.alpha;
         ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
         ctx.beginPath();
@@ -151,17 +155,11 @@ export default function GravityParticles({
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", handleMove);
+      if (interactive) window.removeEventListener("mousemove", handleMove);
       window.removeEventListener("mouseleave", handleLeave);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
     };
   }, [particleCount, color, gravity, interactive]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 pointer-events-none"
-      aria-hidden
-    />
-  );
+  return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" aria-hidden />;
 }

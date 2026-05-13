@@ -101,7 +101,7 @@ function SkillCard({ skill }: { skill: Skill }) {
 
       {/* Main card */}
       <div
-        className={`relative h-48 sm:h-56 rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-4 cursor-pointer backdrop-blur-sm overflow-hidden ${
+        className={`relative h-36 sm:h-56 rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-4 cursor-pointer backdrop-blur-sm overflow-hidden ${
           isHovered
             ? `bg-white/[0.08] border-transparent shadow-[0_0_50px_rgba(59,130,246,0.5)]`
             : 'bg-white/[0.03] border-white/15 shadow-none'
@@ -110,7 +110,7 @@ function SkillCard({ skill }: { skill: Skill }) {
         {/* Icon */}
         <Icon
           size={56}
-          className={`transition-all duration-300 ${
+          className={`w-12 h-12 sm:w-14 sm:h-14 transition-all duration-300 ${
             isHovered ? 'text-white drop-shadow-lg scale-110' : 'text-white/70'
           }`}
         />
@@ -182,7 +182,7 @@ export function Skills() {
         </h2>
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
