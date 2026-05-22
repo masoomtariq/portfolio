@@ -13,6 +13,7 @@ interface Skill {
   glowColor: string;
   barColor: string;
   description: string;
+  hoverColor: string;
 }
 
 const skills: Skill[] = [
@@ -23,6 +24,7 @@ const skills: Skill[] = [
     glowColor: 'from-purple-400 to-purple-600',
     barColor: 'from-purple-500 to-purple-600',
     description: 'Advanced AI agent systems with autonomous decision-making capabilities',
+    hoverColor: '#A855F7',
   },
   {
     name: 'Fast API',
@@ -31,6 +33,7 @@ const skills: Skill[] = [
     glowColor: 'from-cyan-400 to-teal-500',
     barColor: 'from-teal-500 to-teal-600',
     description: 'High-performance Python web framework for APIs',
+    hoverColor: '#14B8A6',
   },
   {
     name: 'NoSQL Databases',
@@ -39,6 +42,7 @@ const skills: Skill[] = [
     glowColor: 'from-green-400 to-green-600',
     barColor: 'from-green-500 to-green-600',
     description: 'MongoDB and Redis for scalable applications',
+    hoverColor: '#22C55E',
   },
   {
     name: 'Git & Github',
@@ -47,6 +51,7 @@ const skills: Skill[] = [
     glowColor: 'from-orange-400 to-orange-600',
     barColor: 'from-orange-500 to-orange-600',
     description: 'Version control and collaborative development',
+    hoverColor: '#F97316',
   },
   {
     name: 'LangChain',
@@ -55,6 +60,7 @@ const skills: Skill[] = [
     glowColor: 'from-blue-400 to-blue-600',
     barColor: 'from-blue-500 to-blue-600',
     description: 'Framework for developing LLM applications',
+    hoverColor: '#3B82F6',
   },
   {
     name: 'LangGraph',
@@ -63,6 +69,7 @@ const skills: Skill[] = [
     glowColor: 'from-indigo-400 to-indigo-600',
     barColor: 'from-indigo-500 to-indigo-600',
     description: 'Graph-based workflow orchestration for AI agents',
+    hoverColor: '#6366F1',
   },
   {
     name: 'RAG',
@@ -71,6 +78,7 @@ const skills: Skill[] = [
     glowColor: 'from-emerald-400 to-emerald-600',
     barColor: 'from-emerald-500 to-emerald-600',
     description: 'Retrieve external data, inject into prompt, generate grounded LLM responses, Ideal in Chatbot',
+    hoverColor: '#10B981',
   },
   {
     name: 'Next.js',
@@ -79,6 +87,7 @@ const skills: Skill[] = [
     glowColor: 'from-slate-400 to-slate-500',
     barColor: 'from-slate-400 to-slate-500',
     description: 'Hybrid React framework for frontend development, enabling server-first rendering',
+    hoverColor: '#64748B',
   },
 ];
 
@@ -88,9 +97,10 @@ function SkillCard({ skill }: { skill: Skill }) {
 
   return (
     <motion.div
-      className="relative"
+      className="relative group"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      style={{ ['--skill-color' as any]: skill.hoverColor }}
     >
       {/* Glow effect background */}
       {isHovered && (
@@ -101,25 +111,17 @@ function SkillCard({ skill }: { skill: Skill }) {
 
       {/* Main card */}
       <div
-        className={`relative h-36 sm:h-56 rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-4 cursor-pointer backdrop-blur-sm overflow-hidden ${
-          isHovered
-            ? `bg-white/[0.08] border-transparent shadow-[0_0_50px_rgba(59,130,246,0.5)]`
-            : 'bg-white/[0.03] border-white/15 shadow-none'
-        }`}
+        className="relative h-36 sm:h-56 rounded-2xl border-2 border-white/15 transition-all duration-300 flex flex-col items-center justify-center gap-4 cursor-pointer backdrop-blur-sm overflow-hidden bg-white/[0.03] group-hover:border-[var(--skill-color)] group-hover:bg-white/[0.08] group-hover:shadow-[0_0_30px_-10px_var(--skill-color)] group-hover:-translate-y-[15px] group-hover:scale-[1.02]"
       >
         {/* Icon */}
         <Icon
           size={56}
-          className={`w-12 h-12 sm:w-14 sm:h-14 transition-all duration-300 ${
-            isHovered ? 'text-white drop-shadow-lg scale-110' : 'text-white/70'
-          }`}
+          className="w-12 h-12 sm:w-14 sm:h-14 transition-colors duration-300 text-white/70 group-hover:text-[var(--skill-color)]"
         />
 
         {/* Name */}
         <h3
-          className={`text-lg font-semibold transition-all duration-300 text-center px-3 ${
-            isHovered ? 'text-white' : 'text-white/80'
-          }`}
+          className="text-lg font-semibold transition-colors duration-300 text-center px-3 text-white/80 group-hover:text-[var(--skill-color)]"
         >
           {skill.name}
         </h3>

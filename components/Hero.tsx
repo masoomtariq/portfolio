@@ -82,7 +82,7 @@ export function Hero() {
             viewport={{ once: true, amount: 0.4 }}
             transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
           >
-            <div className="relative w-64 h-64 rounded-full overflow-hidden transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.02] group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
+            <div className="relative w-80 h-80 rounded-full overflow-hidden transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.05] group-hover:shadow-[0_28px_100px_rgba(0,0,0,0.45)]">
               <fm.div
                 className="absolute -inset-10"
                 style={{
@@ -108,8 +108,8 @@ export function Hero() {
                 <Image
                   src="/Profile%20image.png"
                   alt="M. Masoom Tariq"
-                  width={256}
-                  height={256}
+                  width={320}
+                  height={320}
                   className="w-full h-full object-cover"
                   priority
                 />

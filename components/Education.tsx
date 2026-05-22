@@ -42,7 +42,7 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
         viewport={{ once: true, amount: 0.2 }}
         variants={reverse ? slideInFromRight : slideInFromLeft}
       >
-        <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-6 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)] text-left">
+        <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-8 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)] text-left">
           <div className={`flex ${reverse ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-4 mb-4`}>
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
               {education.institution === 'Virtual University of Pakistan' ? (
@@ -94,7 +94,7 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
 export function Education() {
   return (
     <section id="education" className="py-20 px-4 sm:px-6 lg:px-8">
-      <div className="container mx-auto max-w-4xl">
+      <div className="container mx-auto max-w-5xl">
         <h2 className="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-blue-500 to-orange-500 bg-clip-text text-transparent">
           Education
         </h2>
