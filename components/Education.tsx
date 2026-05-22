@@ -43,6 +43,11 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
         variants={reverse ? slideInFromRight : slideInFromLeft}
       >
         <div className="bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-8 border border-white/10 hover:border-orange-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(251,146,60,0.06)] text-left">
+          <div className="mb-4">
+            <span className="inline-block px-3 py-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-full">
+              {education.period}
+            </span>
+          </div>
           <div className={`flex ${reverse ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-4 mb-4`}>
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
               {education.institution === 'Virtual University of Pakistan' ? (
@@ -70,7 +75,6 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
               <h4 className="text-lg text-blue-500 mb-1">
                 {education.degree} - {education.field}
               </h4>
-              <p className="text-sm text-gray-400">{education.period}</p>
             </div>
           </div>
           <p className="text-gray-300">{education.description}</p>

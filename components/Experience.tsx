@@ -16,18 +16,17 @@ const experiences: ExperienceItem[] = [
     company: 'Arch Technologies',
     position: 'Generative AI Intern',
     period: 'Feb 2026 - Apr 2026 (3 mos)',
-    description: 'Internship role based in Lahore, Punjab, Pakistan (Remote).',
+    description: '',
     responsibilities: [
       'Worked on generative AI initiatives during internship tenure',
       'Collaborated remotely with the engineering team on AI tasks',
-      'LinkedIn note: helped me get this job',
     ],
   },
   {
     company: 'insite.life',
     position: 'Product Builder Intern',
     period: 'Jan 2026 - Mar 2026 (3 mos)',
-    description: 'Internship role in London Area, United Kingdom (Remote).',
+    description: '',
     responsibilities: [
       'Contributed to product development during internship period',
       'Worked remotely with distributed team members',
@@ -35,9 +34,9 @@ const experiences: ExperienceItem[] = [
     ],
   },
   {
-    company: 'Company not visible in provided screenshot',
+    company: '',
     position: 'Python Developer',
-    period: 'Feb 2026',
+    period: 'Jan - Feb 2026',
     description: 'Role title and month were visible in the provided experience screenshot.',
     responsibilities: [
       'Additional role details were not visible in the provided image',
@@ -56,9 +55,13 @@ function ExperienceCard({ experience, reverse }: { experience: ExperienceItem; r
         variants={reverse ? slideInFromRight : slideInFromLeft}
       >
         <div className={`bg-gradient-to-br from-white/5 to-white/[0.02] backdrop-blur-sm rounded-xl p-8 border border-white/10 hover:border-blue-500/50 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(59,130,246,0.06)] text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
+          <div className="mb-4">
+            <span className="inline-block px-3 py-1 bg-gradient-to-r from-blue-500 to-blue-600 text-white text-xs font-semibold rounded-full">
+              {experience.period}
+            </span>
+          </div>
           <h3 className="text-2xl font-bold text-white mb-2">{experience.position}</h3>
           <h4 className="text-lg text-blue-500 mb-2">{experience.company}</h4>
-          <p className="text-sm text-gray-400 mb-3">{experience.period}</p>
           <p className="text-gray-300 mb-4">{experience.description}</p>
           <ul className={`space-y-2 text-left ${reverse ? 'md:text-left' : 'md:text-right'}`}>
             {experience.responsibilities.map((resp, idx) => (
