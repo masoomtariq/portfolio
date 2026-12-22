@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { motion as fm } from 'framer-motion';
 import { Github, Linkedin, Mail, MapPin, GraduationCap, Briefcase, Award } from 'lucide-react';
 import { TypingAnimation } from './ui/typing-animation';
+import { withBasePath } from '@/lib/site-path';
 
 export function Hero() {
   const profileBorderFx = {
@@ -106,7 +107,7 @@ export function Hero() {
               />
               <div className="absolute inset-2 rounded-full overflow-hidden">
                 <Image
-                  src="/Profile%20image.png"
+                  src={withBasePath('/Profile%20image.png')}
                   alt="M. Masoom Tariq"
                   width={320}
                   height={320}
@@ -165,7 +166,7 @@ export function Hero() {
               Contact
             </button>
             <a
-              href="/M_Masoom_Tariq_Resume.pdf"
+              href={withBasePath('/M_Masoom_Tariq_Resume.pdf')}
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-3 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-500 hover:to-orange-600 text-white rounded-lg transition-all duration-300 transform hover:scale-105"

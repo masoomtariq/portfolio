@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { Github, ExternalLink } from 'lucide-react';
 import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
+import { withBasePath } from '@/lib/site-path';
 
 interface Project {
   title: string;
@@ -63,7 +64,7 @@ function ProjectCard({ project, reverse }: { project: Project; reverse: boolean 
         <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
           {project.imageSrc ? (
             <Image
-              src={project.imageSrc}
+              src={withBasePath(project.imageSrc)}
               alt={project.title}
               fill
               className="object-cover"

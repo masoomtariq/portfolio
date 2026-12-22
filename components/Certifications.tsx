@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { Award, ExternalLink } from 'lucide-react';
 import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
+import { withBasePath } from '@/lib/site-path';
 
 interface Certification {
   title: string;
@@ -64,7 +65,7 @@ function CertificationCard({ certification, reverse }: { certification: Certific
       >
         <div className="relative w-full h-48 sm:h-56 md:h-64 lg:h-80 overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-blue-500/20 to-orange-500/20 transition-all duration-300 transform-gpu hover:-translate-y-2 hover:scale-[1.01] hover:shadow-[0_18px_50px_rgba(0,0,0,0.18)]">
           <Image
-            src={certification.imageSrc}
+            src={withBasePath(certification.imageSrc)}
             alt={certification.title}
             fill
             className="object-cover"

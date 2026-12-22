@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { motion } from 'motion/react';
 import { GraduationCap } from 'lucide-react';
 import { slideInFromLeft, slideInFromRight } from '@/lib/animations';
+import { withBasePath } from '@/lib/site-path';
 
 interface EducationItem {
   institution: string;
@@ -52,7 +53,7 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
             <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center flex-shrink-0">
               {education.institution === 'Virtual University of Pakistan' ? (
                 <Image
-                  src="/vu.png"
+                  src={withBasePath('/vu.png')}
                   alt="Virtual University of Pakistan"
                   width={48}
                   height={48}
@@ -60,7 +61,7 @@ function EducationCard({ education, reverse }: { education: EducationItem; rever
                 />
               ) : education.institution === 'Government Graduate College Samanabad Faisalabad' ? (
                 <Image
-                  src="/College.jfif"
+                  src={withBasePath('/College.jfif')}
                   alt="Government Graduate College Samanabad Faisalabad"
                   width={48}
                   height={48}

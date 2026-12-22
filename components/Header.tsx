@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
+import { withBasePath } from '@/lib/site-path';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full overflow-hidden ring-2 ring-white/10">
-              <Image src="/circle_profile_icon.png" alt="Profile" width={36} height={36} className="object-cover" />
+              <Image src={withBasePath('/circle_profile_icon.png')} alt="Profile" width={36} height={36} className="object-cover" />
             </div>
             <span className="font-medium text-white">Portfolio</span>
           </div>
